@@ -1,38 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NEXUS Desktop</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <header>
-        <h1>App Nexus</h1>
+      <h1>App Nexus</h1>
     </header>
 
     <main>
-        <button id="btnNovaTarefa">Nova Tarefa</button>
+      <button id="btnNovaTarefa">Nova Tarefa</button>
 
-        <div id="areaTarefa" style="display: none;">
-            <textarea id="textoTarefa" placeholder="Digite uma tarefa"></textarea>
-            <button id="addTarefa">ADICIONAR TAREFA</button>
-            
-        </div>
-        <ul id="listaTarefas"></ul>
-        <p id="contadorTarefas">Tarefas: 0</p>
-        
-        <div id="filtros">
+      <div id="areaTarefa" style="display: none">
+        <textarea id="textoTarefa" placeholder="Digite uma tarefa"></textarea>
+        <button id="addTarefa">ADICIONAR TAREFA</button>
+      </div>
+      <ul id="listaTarefas"></ul>
+      <p id="contadorTarefas">Tarefas: 0</p>
+      <div id="areaEdicao" style="display: none">
+        <h3>Editar tarefa</h3>
+        <textarea id="textoEdicao"></textarea>
+
+        <button id="salvarEdicao">Salvar alterações</button>
+        <button id="cancelarEdicao">Cancelar</button>
+      </div>
+      <div id="filtros">
         <button id="todas">Todas</button>
         <button id="pendentes">Pendentes</button>
         <button id="concluidas">Concluídas</button>
-    </div>
+      </div>
     </main>
 
     <footer>
-        <p>App Nexus</p>
+      <p>App Nexus</p>
     </footer>
 
     <script src="script.js"></script>
-</body>
+  </body>
 </html>

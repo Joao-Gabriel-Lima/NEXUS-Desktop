@@ -1,5 +1,6 @@
 //CONSTANTES//
 let tarefas = [];
+let filtroAtual = "todas";
 const btnNovaTarefa = document.getElementById("btnNovaTarefa");
 const areaTarefa = document.getElementById("areaTarefa");
 const textoTarefa = document.querySelector("#textoTarefa");
@@ -9,6 +10,11 @@ const contadorTarefas = document.getElementById("contadorTarefas");
 const todas = document.getElementById("todas");
 const pendentes = document.getElementById("pendentes");
 const concluidas = document.getElementById("concluidas");
+const areaEdicao = document.getElementById("areaEdicao");
+const textoEdicao = document.getElementById("textoEdicao");
+const salvarEdicao = document.getElementById("salvarEdicao");
+const cancelarEdicao = document.getElementById("cancelarEdicao");
+let tarefaEditando = null;
 //CONSTANTES//
 //---//
 //AÇÕES//
@@ -45,16 +51,39 @@ addTarefa.addEventListener("click", () => {
   renderizarTarefas();
 });
 
+salvarEdicao.addEventListener("click", () => {
+    const novoTexto = textoEdicao.value.trim();
+    if (novoTexto ===""){
+        alert("O texto da tarefa não pode ficar vazio")
+        return
+    }
+    const tarefa = tarefas.find(item => item.id === tarefaEditando)
+    if(!tarefa) return
+
+    tarefa.texto = novoTexto;
+    tarefaEditando = null;
+    textoEdicao.value = "";
+    areaEdicao.style.display = "none";
+
+    renderizarTarefas();
+})
+
+cancelarEdicao.addEventListener("click", () => {
+    tarefaEditando = null;
+    textoEdicao.value = "";
+    areaEdicao.style.display = "none";
+});
+
 todas.addEventListener("click", () => {
-    filtrarTarefas("todas");
+  filtrarTarefas("todas");
 });
 
 pendentes.addEventListener("click", () => {
-    filtrarTarefas("pendentes");
+  filtrarTarefas("pendentes");
 });
 
 concluidas.addEventListener("click", () => {
-    filtrarTarefas("concluidas");
+  filtrarTarefas("concluidas");
 });
 //AÇÕES//
 //FUNÇÕES//
@@ -76,6 +105,14 @@ const renderizarTarefas = () => {
       tarefas = tarefas.filter((item) => item.id !== tarefa.id);
       renderizarTarefas();
     });
+    const btnEditar = document.createElement("button");
+    btnEditar.textContent = "✏️";
+
+    btnEditar.addEventListener("click", () => {
+      tarefaEditando = tarefa.id;
+      textoEdicao.value = tarefa.texto;
+      areaEdicao.style.display = "block";
+    });
 
     feito.checked = tarefa.concluida;
 
@@ -85,13 +122,16 @@ const renderizarTarefas = () => {
     });
 
     li.prepend(feito);
-    listaTarefas.appendChild(li);
+    li.appendChild(btnEditar);
     li.appendChild(btnRemover);
+    listaTarefas.appendChild(li);
   });
   contadorTarefas.textContent = `Tarefas: ${tarefas.length}`;
+  filtrarTarefas(filtroAtual);
 };
 
 const filtrarTarefas = (tipo) => {
+  filtroAtual = tipo;
   const tarefas = Array.from(listaTarefas.children);
   tarefas.forEach((tarefa) => {
     if (tipo === "todas") {
