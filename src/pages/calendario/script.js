@@ -59,7 +59,6 @@ window.inicializarCalendario = () => {
       const elementoDia = document.createElement("button");
 
       elementoDia.textContent = dia;
-      
 
       if (
         dia === hoje.getDate() &&

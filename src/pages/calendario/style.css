@@ -1,0 +1,169 @@
+
+/* PÁGINA */
+#paginaCalendario {
+    min-height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 35px;
+    background: #050505;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+/* CABEÇALHO */
+#paginaCalendario > header {
+    margin-bottom: 35px;
+}
+
+#paginaCalendario h1 {
+    margin: 0 0 8px;
+    color: #ffffff;
+    font-size: 30px;
+}
+
+#paginaCalendario > header p {
+    color: #888888;
+    font-size: 15px;
+}
+
+/* PAINEL */
+#calendario {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 25px;
+    box-sizing: border-box;
+    background: #0d0d0d;
+    border: 1px solid #292929;
+    border-radius: 16px;
+}
+
+/* CABEÇALHO DO CALENDÁRIO */
+#cabecalhoCalendario {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+#mesAtual {
+    margin: 0;
+    color: #ffffff;
+    font-size: 22px;
+    text-transform: capitalize;
+}
+
+#cabecalhoCalendario button {
+    width: 42px;
+    height: 42px;
+    background: #151515;
+    color: #ffffff;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#cabecalhoCalendario button:hover {
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+/* DIAS DA SEMANA */
+#diasSemana {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+#diasSemana span {
+    padding: 12px 0;
+    color: #999999;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* GRADE DO CALENDÁRIO */
+#diasCalendario {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-auto-rows: 65px;
+    gap: 8px;
+}
+
+#diasCalendario span {
+    min-width: 0;
+}
+
+/* DIAS NORMAIS */
+#diasCalendario button {
+    background: #151515;
+    color: #ffffff;
+    border: 1px solid #292929;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#diasCalendario button:hover {
+    background: #222222;
+    border-color: #2563eb;
+}
+
+/* DIA ATUAL */
+#diasCalendario button.diaHoje {
+    background: #101010;
+    color: #3b82f6;
+    border: 2px solid #2563eb;
+    font-weight: bold;
+}
+
+/* DIA SELECIONADO */
+#diasCalendario button.diaSelecionado {
+    background: #2563eb;
+    color: #ffffff;
+    border: 2px solid #60a5fa;
+    font-weight: bold;
+}
+
+/* FOCO */
+#paginaCalendario button:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 600px) {
+    #paginaCalendario {
+        padding: 18px 12px;
+    }
+
+    #calendario {
+        padding: 15px 10px;
+    }
+
+    #diasCalendario {
+        grid-auto-rows: 45px;
+        gap: 5px;
+    }
+
+    #diasSemana {
+        gap: 5px;
+    }
+
+    #diasSemana span {
+        font-size: 11px;
+    }
+
+    #diasCalendario button {
+        font-size: 13px;
+    }
+
+    #mesAtual {
+        font-size: 18px;
+    }
+}
