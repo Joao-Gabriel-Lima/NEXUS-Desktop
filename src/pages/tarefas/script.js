@@ -1,6 +1,10 @@
 //CONSTANTES//
+//ESTADOS
 let tarefas = [];
 let filtroAtual = "todas";
+let tarefaEditando = null;
+//ESTADOS
+window.inicializarTarefas = () => {
 const btnNovaTarefa = document.getElementById("btnNovaTarefa");
 const areaTarefa = document.getElementById("areaTarefa");
 const textoTarefa = document.querySelector("#textoTarefa");
@@ -14,7 +18,7 @@ const areaEdicao = document.getElementById("areaEdicao");
 const textoEdicao = document.getElementById("textoEdicao");
 const salvarEdicao = document.getElementById("salvarEdicao");
 const cancelarEdicao = document.getElementById("cancelarEdicao");
-let tarefaEditando = null;
+
 //CONSTANTES//
 //---//
 //AÇÕES//
@@ -144,5 +148,7 @@ const filtrarTarefas = (tipo) => {
         tarefa.dataset.concluida === "false" ? "list-item" : "none";
     }
   });
+};
+renderizarTarefas();
 };
 //FUNÇÕES//

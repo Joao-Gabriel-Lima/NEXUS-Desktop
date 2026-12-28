@@ -1,0 +1,24 @@
+//CONSTANTES
+const botoesNavegacao = document.querySelectorAll("[data-page]");
+const conteudo = document.getElementById("conteudo");
+//CONSTANTES//
+//AÇÕES//
+
+botoesNavegacao.forEach((botao) => {
+  botao.addEventListener("click", () => {
+    const pagina = botao.dataset.page;
+    navegarPara(pagina);
+  });
+});
+//AÇÕES//
+//FUNÇÕES//
+const navegarPara = async (pagina) => {
+    conteudo.innerHTML = "";
+    const resposta = await fetch(`src/pages/${pagina}/index.html`);
+    const html = await resposta.text();
+    conteudo.innerHTML = html;
+    if (pagina === "tarefas") {
+    window.inicializarTarefas();
+}
+};
+//FUNÇÕES//
