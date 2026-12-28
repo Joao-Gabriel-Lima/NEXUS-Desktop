@@ -23,5 +23,8 @@ const navegarPara = async (pagina) => {
   if (pagina === "anotacoes") {
     window.inicializarAnotacoes();
   }
+  if (pagina === "calendario") {
+  window.inicializarCalendario();
+}
 };
 //FUNÇÕES//
