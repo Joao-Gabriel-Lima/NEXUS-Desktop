@@ -1,48 +1,36 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anotações | NEXUS Desktop</title>
-</head>
-<body>
+<main id="paginaAnotacoes">
+    <header>
+        <h1>Minhas anotações</h1>
+        <p>Organize suas ideias e informações.</p>
+    </header>
 
-    <main id="paginaAnotacoes">
-        <header>
-            <h1>Minhas anotações</h1>
-            <p>Organize suas ideias e informações.</p>
-        </header>
+    <section id="areaNovaAnotacao">
+        <h2>Nova anotação</h2>
 
-        <section id="areaNovaAnotacao">
-            <h2>Nova anotação</h2>
+        <form id="formAnotacao">
+            <label for="tituloAnotacao">Título</label>
+            <input
+                type="text"
+                id="tituloAnotacao"
+                placeholder="Digite o título"
+                required
+            >
 
-            <form id="formAnotacao">
-                <label for="tituloAnotacao">Título</label>
-                <input
-                    type="text"
-                    id="tituloAnotacao"
-                    placeholder="Digite o título"
-                    required
-                >
+            <label for="textoAnotacao">Conteúdo</label>
+            <textarea
+                id="textoAnotacao"
+                placeholder="Escreva sua anotação..."
+                required
+            ></textarea>
 
-                <label for="textoAnotacao">Conteúdo</label>
-                <textarea
-                    id="textoAnotacao"
-                    placeholder="Escreva sua anotação..."
-                    required
-                ></textarea>
+            <button type="submit" id="salvarAnotacao">
+                Salvar anotação
+            </button>
+        </form>
+    </section>
 
-                <button type="submit" id="salvarAnotacao">
-                    Salvar anotação
-                </button>
-            </form>
-        </section>
-
-        <section id="listaAnotacoes">
-            <h2>Minhas anotações</h2>
-            <ul id="anotacoes"></ul>
-        </section>
-    </main>
-
-</body>
-</html>
+    <section id="listaAnotacoes">
+        <h2>Minhas anotações</h2>
+        <ul id="anotacoes"></ul>
+    </section>
+</main>

@@ -13,12 +13,15 @@ botoesNavegacao.forEach((botao) => {
 //AÇÕES//
 //FUNÇÕES//
 const navegarPara = async (pagina) => {
-    conteudo.innerHTML = "";
-    const resposta = await fetch(`src/pages/${pagina}/index.html`);
-    const html = await resposta.text();
-    conteudo.innerHTML = html;
-    if (pagina === "tarefas") {
+  conteudo.innerHTML = "";
+  const resposta = await fetch(`src/pages/${pagina}/index.html`);
+  const html = await resposta.text();
+  conteudo.innerHTML = html;
+  if (pagina === "tarefas") {
     window.inicializarTarefas();
-}
+  }
+  if (pagina === "anotacoes") {
+    window.inicializarAnotacoes();
+  }
 };
 //FUNÇÕES//
