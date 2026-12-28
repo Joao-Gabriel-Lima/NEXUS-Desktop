@@ -1,27 +1,50 @@
-<head><link rel="stylesheet" href="src/pages/calendario/style.css"></head>
+<head>
+  <link rel="stylesheet" href="src/pages/calendario/style.css" />
+</head>
 <main id="paginaCalendario">
-    <header>
-        <h1>Meu calendário</h1>
-        <p>Organize seus compromissos.</p>
-    </header>
+  <header>
+    <h1>Meu calendário</h1>
+    <p>Organize seus compromissos.</p>
+  </header>
 
-    <section id="calendario">
-        <div id="cabecalhoCalendario">
-            <button id="mesAnterior">❮</button>
-            <h2 id="mesAtual"></h2>
-            <button id="proximoMes">❯</button>
-        </div>
+  <section id="calendario">
+    <div id="cabecalhoCalendario">
+      <button id="mesAnterior">❮</button>
+      <h2 id="mesAtual"></h2>
+      <button id="proximoMes">❯</button>
+    </div>
 
-        <div id="diasSemana">
-            <span>Dom</span>
-            <span>Seg</span>
-            <span>Ter</span>
-            <span>Qua</span>
-            <span>Qui</span>
-            <span>Sex</span>
-            <span>Sáb</span>
-        </div>
+    <div id="diasSemana">
+      <span>Dom</span>
+      <span>Seg</span>
+      <span>Ter</span>
+      <span>Qua</span>
+      <span>Qui</span>
+      <span>Sex</span>
+      <span>Sáb</span>
+    </div>
 
-        <div id="diasCalendario"></div>
-    </section>
+    <div id="diasCalendario"></div>
+  </section>
+  <section id="compromissosDia">
+    <h2 id="dataSelecionada">Selecione um dia</h2>
+    <form id="formCompromisso">
+      <input
+        type="text"
+        id="tituloCompromisso"
+        placeholder="Nome do compromisso"
+        required
+      />
+
+      <input type="time" id="horarioCompromisso" required />
+
+      <button type="submit">Adicionar compromisso</button>
+
+      <button type="button" id="btnCancelarEdicao" hidden>
+        Cancelar edição
+      </button>
+    </form>
+
+    <ul id="listaCompromissos"></ul>
+  </section>
 </main>

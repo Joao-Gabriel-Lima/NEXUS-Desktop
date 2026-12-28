@@ -2,17 +2,30 @@
 //ESTADOS
 let dataAtual = new Date();
 let diaSelecionado = null;
+let compromissos = [];
+let compromissoEditando = null;
 //ESTADOS
 window.inicializarCalendario = () => {
   const mesAtual = document.getElementById("mesAtual");
   const diasCalendario = document.getElementById("diasCalendario");
   const btnMesAnterior = document.getElementById("mesAnterior");
   const btnProximoMes = document.getElementById("proximoMes");
+  const dataSelecionada = document.getElementById("dataSelecionada");
+  const formCompromisso = document.getElementById("formCompromisso");
+  const tituloCompromisso = document.getElementById("tituloCompromisso");
+  const horarioCompromisso = document.getElementById("horarioCompromisso");
+  const listaCompromissos = document.getElementById("listaCompromissos");
+  const btnCancelarEdicao = document.getElementById("btnCancelarEdicao");
   //CONSTANTES//
 
   //AÇÕES//
   const alterarMes = (quantidade) => {
     diaSelecionado = null;
+    compromissoEditando = null;
+    formCompromisso.reset();
+    btnCancelarEdicao.hidden = true;
+    renderizarCompromissos();
+    atualizarDataSelecionada();
     dataAtual = new Date(
       dataAtual.getFullYear(),
       dataAtual.getMonth() + quantidade,
@@ -28,6 +41,62 @@ window.inicializarCalendario = () => {
 
   btnProximoMes.addEventListener("click", () => {
     alterarMes(1);
+  });
+
+  formCompromisso.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (diaSelecionado === null) {
+      alert("Selecione uma data no calendário.");
+      return;
+    }
+
+    const titulo = tituloCompromisso.value.trim();
+    const horario = horarioCompromisso.value;
+
+    if (!titulo || !horario) {
+      alert("Preencha todos os campos.");
+      return;
+    }
+
+    if (compromissoEditando !== null) {
+      const compromisso = compromissos.find((item) => {
+        return item.id === compromissoEditando;
+      });
+
+      if (compromisso) {
+        compromisso.titulo = titulo;
+        compromisso.horario = horario;
+      }
+
+      compromissoEditando = null;
+    } else {
+      const ano = dataAtual.getFullYear();
+      const mes = String(dataAtual.getMonth() + 1).padStart(2, "0");
+      const dia = String(diaSelecionado).padStart(2, "0");
+
+      const data = `${ano}-${mes}-${dia}`;
+      const novoCompromisso = {
+        id: Date.now(),
+        titulo: titulo,
+        horario: horario,
+        data: data,
+      };
+
+      compromissos.push(novoCompromisso);
+    }
+
+    renderizarCompromissos();
+    formCompromisso.reset();
+    btnCancelarEdicao.hidden = true;
+  });
+
+  btnCancelarEdicao.addEventListener("click", () => {
+    compromissoEditando = null;
+
+    formCompromisso.reset();
+
+    btnCancelarEdicao.hidden = true;
   });
   //AÇÕES//
 
@@ -74,6 +143,8 @@ window.inicializarCalendario = () => {
 
       elementoDia.addEventListener("click", () => {
         diaSelecionado = dia;
+        renderizarCompromissos();
+        atualizarDataSelecionada();
         renderizarDias();
       });
 
@@ -82,5 +153,92 @@ window.inicializarCalendario = () => {
   };
   atualizarMes();
   renderizarDias();
+
+  const atualizarDataSelecionada = () => {
+    if (diaSelecionado === null) {
+      dataSelecionada.textContent = "Selecione um dia";
+      return;
+    }
+
+    const data = new Date(
+      dataAtual.getFullYear(),
+      dataAtual.getMonth(),
+      diaSelecionado,
+    );
+
+    dataSelecionada.textContent = data.toLocaleDateString("pt-BR", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+  };
+  atualizarDataSelecionada();
+
+  const renderizarCompromissos = () => {
+    listaCompromissos.innerHTML = "";
+
+    if (diaSelecionado === null) {
+      return;
+    }
+
+    const ano = dataAtual.getFullYear();
+    const mes = String(dataAtual.getMonth() + 1).padStart(2, "0");
+    const dia = String(diaSelecionado).padStart(2, "0");
+
+    const data = `${ano}-${mes}-${dia}`;
+
+    const compromissosDoDia = compromissos.filter((compromisso) => {
+      return compromisso.data === data;
+    });
+
+    if (compromissosDoDia.length === 0) {
+      const mensagem = document.createElement("li");
+      mensagem.textContent = "Nenhum compromisso para este dia.";
+      listaCompromissos.appendChild(mensagem);
+      return;
+    }
+
+    compromissosDoDia.forEach((compromisso) => {
+      const elemento = document.createElement("li");
+
+      const texto = document.createElement("span");
+      texto.textContent = `${compromisso.horario} - ${compromisso.titulo}`;
+
+      const btnRemover = document.createElement("button");
+      btnRemover.type = "button";
+      btnRemover.textContent = "Remover";
+
+      btnRemover.addEventListener("click", () => {
+        if (compromissoEditando === compromisso.id) {
+          compromissoEditando = null;
+          formCompromisso.reset();
+          btnCancelarEdicao.hidden = true;
+        }
+        compromissos = compromissos.filter((item) => {
+          return item.id !== compromisso.id;
+        });
+
+        renderizarCompromissos();
+      });
+
+      const btnEditar = document.createElement("button");
+      btnEditar.type = "button";
+      btnEditar.textContent = "Editar";
+
+      btnEditar.addEventListener("click", () => {
+        compromissoEditando = compromisso.id;
+        btnCancelarEdicao.hidden = false;
+
+        tituloCompromisso.value = compromisso.titulo;
+        horarioCompromisso.value = compromisso.horario;
+
+        tituloCompromisso.focus();
+      });
+
+      elemento.append(texto, btnEditar, btnRemover);
+      listaCompromissos.appendChild(elemento);
+    });
+  };
   //FUNÇÕES//
 };
