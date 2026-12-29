@@ -158,6 +158,37 @@ ipcMain.handle("remover-compromisso", (event, id) => {
   return remover.run(id);
 });
 
+ipcMain.handle("obter-estatisticas-tarefas", () => {
+  const estatisticas = db.prepare(`
+    SELECT
+      COUNT(*) AS total,
+      SUM(CASE WHEN concluida = 0 THEN 1 ELSE 0 END) AS pendentes,
+      SUM(CASE WHEN concluida = 1 THEN 1 ELSE 0 END) AS concluidas
+    FROM tarefas
+  `).get();
+
+  return estatisticas;
+});
+
+ipcMain.handle("obter-total-anotacoes", () => {
+  const resultado = db.prepare(
+    "SELECT COUNT(*) AS total FROM anotacoes"
+  ).get();
+
+  return resultado;
+});
+
+ipcMain.handle("listar-proximos-compromissos", () => {
+  const compromissos = db.prepare(`
+    SELECT * FROM compromissos
+    WHERE data >= date('now', 'localtime')
+    ORDER BY data ASC, horario ASC
+    LIMIT 5
+  `).all();
+
+  return compromissos;
+});
+
 app.whenReady().then(() => {
   const janela = new BrowserWindow({
     width: 1000,

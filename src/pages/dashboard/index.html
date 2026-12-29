@@ -1,12 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-br">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dashboard | NEXUS Desktop</title>
 </head>
-<body>
 
+<body>
     <main id="paginaDashboard">
         <header>
             <h1>Dashboard</h1>
@@ -16,20 +17,25 @@
         <section class="dashboard-cards">
             <article class="card">
                 <h2>Tarefas</h2>
-                <p>Gerencie suas atividades.</p>
+                <p>Total: <span id="totalTarefas">0</span></p>
+                <p>Pendentes: <span id="tarefasPendentes">0</span></p>
+                <p>Concluídas: <span id="tarefasConcluidas">0</span></p>
             </article>
 
             <article class="card">
                 <h2>Anotações</h2>
-                <p>Organize suas ideias.</p>
+                <p>Total: <span id="totalAnotacoes">0</span></p>
             </article>
 
             <article class="card">
-                <h2>Calendário</h2>
-                <p>Organize seus compromissos.</p>
+                <h2>Próximos compromissos</h2>
+                <ul id="listaProximosCompromissos">
+                    <li>Nenhum compromisso próximo.</li>
+                </ul>
+            </article>
             </article>
         </section>
     </main>
-
 </body>
+
 </html>

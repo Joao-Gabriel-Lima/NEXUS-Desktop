@@ -25,6 +25,9 @@ const navegarPara = async (pagina) => {
   }
   if (pagina === "calendario") {
   window.inicializarCalendario();
+  }
+  if (pagina === "dashboard") {
+  window.inicializarDashboard();
 }
 };
 //FUNÇÕES//
