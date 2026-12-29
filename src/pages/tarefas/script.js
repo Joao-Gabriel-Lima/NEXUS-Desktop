@@ -55,7 +55,7 @@ window.inicializarTarefas = async () => {
     renderizarTarefas();
   });
 
-  salvarEdicao.addEventListener("click", () => {
+  salvarEdicao.addEventListener("click", async () => {
     const novoTexto = textoEdicao.value.trim();
     if (novoTexto === "") {
       alert("O texto da tarefa não pode ficar vazio");
@@ -64,6 +64,7 @@ window.inicializarTarefas = async () => {
     const tarefa = tarefas.find((item) => item.id === tarefaEditando);
     if (!tarefa) return;
 
+    await window.nexus.editarTarefa(tarefa.id, novoTexto);
     tarefa.texto = novoTexto;
     tarefaEditando = null;
     textoEdicao.value = "";
@@ -105,7 +106,8 @@ window.inicializarTarefas = async () => {
       const btnRemover = document.createElement("button");
       btnRemover.textContent = "🗑";
 
-      btnRemover.addEventListener("click", () => {
+      btnRemover.addEventListener("click", async () => {
+        await window.nexus.removerTarefa(tarefa.id);
         tarefas = tarefas.filter((item) => item.id !== tarefa.id);
         renderizarTarefas();
       });

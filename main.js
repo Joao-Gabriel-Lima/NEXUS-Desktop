@@ -28,6 +28,23 @@ ipcMain.handle("atualizar-status-tarefa", (event, id, concluida) => {
   return atualizar;
 });
 
+ipcMain.handle("editar-tarefa", (event, id, novoTexto) => {
+  if (typeof novoTexto !== "string" || novoTexto.trim() === "") {
+    throw new Error("Título da tarefa inválido.");
+  }
+  const atualizar = db.prepare(
+    "UPDATE tarefas SET texto = ? WHERE id = ?"
+  );
+
+  return atualizar.run(novoTexto.trim(), id);
+});
+
+ipcMain.handle("remover-tarefa", (event, id) => {
+  const remover = db.prepare(
+    "DELETE FROM tarefas WHERE id = ?"
+  );
+  return remover.run(id);
+});
 
 app.whenReady().then(() => {
   const janela = new BrowserWindow({
