@@ -37,19 +37,19 @@ textoTarefa.addEventListener("keydown", (event) => {
   }
 });
 
-addTarefa.addEventListener("click", () => {
+addTarefa.addEventListener("click", async () => {
   const texto = textoTarefa.value.trim();
   if (texto === "") {
     alert("Digite uma tarefa antes de adicionar!");
     return;
   }
-  const tarefa = {
-    id: Date.now(),
-    texto: texto,
-    concluida: false,
-  };
+  const tarefa = await window.nexus.cadastrarTarefa(texto);
 
-  tarefas.push(tarefa);
+tarefas.push({
+  ...tarefa,
+  concluida: false,
+});
+
   textoTarefa.value = "";
   areaTarefa.style.display = "none";
   renderizarTarefas();
