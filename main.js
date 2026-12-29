@@ -158,6 +158,18 @@ ipcMain.handle("remover-compromisso", (event, id) => {
   return remover.run(id);
 });
 
+ipcMain.handle("obter-estatisticas-tarefas", () => {
+  const estatisticas = db.prepare(`
+    SELECT
+      COUNT(*) AS total,
+      SUM(CASE WHEN concluida = 0 THEN 1 ELSE 0 END) AS pendentes,
+      SUM(CASE WHEN concluida = 1 THEN 1 ELSE 0 END) AS concluidas
+    FROM tarefas
+  `).get();
+
+  return estatisticas;
+});
+
 app.whenReady().then(() => {
   const janela = new BrowserWindow({
     width: 1000,
