@@ -3,14 +3,14 @@
 let anotacoes = [];
 let anotacaoEditando = null;
 //ESTADOS
-window.inicializarAnotacoes = () => {
+window.inicializarAnotacoes = async () => {
   const formAnotacao = document.getElementById("formAnotacao");
   const tituloAnotacao = document.getElementById("tituloAnotacao");
   const textoAnotacao = document.getElementById("textoAnotacao");
   const listaAnotacoes = document.getElementById("anotacoes");
   //CONSTANTES//
   //AÇÕES//
-  formAnotacao.addEventListener("submit", (event) => {
+  formAnotacao.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const titulo = tituloAnotacao.value.trim();
@@ -25,17 +25,14 @@ window.inicializarAnotacoes = () => {
       const anotacao = anotacoes.find((item) => item.id === anotacaoEditando);
       if (!anotacao) return;
 
+      await window.nexus.editarAnotacao(anotacao.id, titulo, texto);
+
       anotacao.titulo = titulo;
       anotacao.texto = texto;
 
       anotacaoEditando = null;
     } else {
-      const anotacao = {
-        id: Date.now(),
-        titulo: titulo,
-        texto: texto,
-      };
-
+      const anotacao = await window.nexus.cadastrarAnotacao(titulo, texto);
       anotacoes.push(anotacao);
     }
 
@@ -72,7 +69,9 @@ window.inicializarAnotacoes = () => {
 
         tituloAnotacao.focus();
       });
-      btnRemover.addEventListener("click", () => {
+      btnRemover.addEventListener("click", async () => {
+        await window.nexus.removerAnotacao(anotacao.id);
+
         anotacoes = anotacoes.filter((item) => item.id !== anotacao.id);
 
         if (anotacaoEditando === anotacao.id) {
@@ -92,6 +91,7 @@ window.inicializarAnotacoes = () => {
       listaAnotacoes.appendChild(li);
     });
   };
+  anotacoes = await window.nexus.listarAnotacoes();
   renderizarAnotacoes();
   //FUNÇÕES//
 };

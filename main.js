@@ -46,6 +46,61 @@ ipcMain.handle("remover-tarefa", (event, id) => {
   return remover.run(id);
 });
 
+ipcMain.handle("cadastrar-anotacao", (event, titulo, texto) => {
+  if (
+    typeof titulo !== "string" || titulo.trim() === "" ||
+    typeof texto !== "string" || texto.trim() === ""
+  ) {
+    throw new Error("Título ou texto da anotação inválido.");
+  }
+
+  titulo = titulo.trim();
+  texto = texto.trim();
+
+  const inserirAnotacao = db.prepare(
+    "INSERT INTO anotacoes (titulo, texto) VALUES (?, ?)"
+  );
+
+  const resultado = inserirAnotacao.run(titulo, texto);
+
+  return {
+    id: resultado.lastInsertRowid,
+    titulo: titulo,
+    texto: texto,
+  };
+});
+
+ipcMain.handle("listar-anotacoes", () => {
+  const anotacoes = db.prepare(
+    "SELECT * FROM anotacoes"
+  ).all();
+
+  return anotacoes;
+});
+
+ipcMain.handle("editar-anotacao", (event, id, titulo, texto) => {
+  if (
+    typeof titulo !== "string" || titulo.trim() === "" ||
+    typeof texto !== "string" || texto.trim() === ""
+  ) {
+    throw new Error("Título ou texto da anotação inválido.");
+  }
+
+  const atualizar = db.prepare(
+    "UPDATE anotacoes SET titulo = ?, texto = ? WHERE id = ?"
+  );
+
+  return atualizar.run(titulo.trim(), texto.trim(), id);
+});
+
+ipcMain.handle("remover-anotacao", (event, id) => {
+  const remover = db.prepare(
+    "DELETE FROM anotacoes WHERE id = ?"
+  );
+
+  return remover.run(id);
+});
+
 app.whenReady().then(() => {
   const janela = new BrowserWindow({
     width: 1000,
