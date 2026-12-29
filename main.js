@@ -20,9 +20,14 @@ ipcMain.handle("cadastrar-tarefa", (event, tarefa) => {
 
 ipcMain.handle("listar-tarefas", () => {
   const tarefas = db.prepare("SELECT * FROM tarefas").all();
-
   return tarefas;
 });
+
+ipcMain.handle("atualizar-status-tarefa", (event, id, concluida) => {
+  const atualizar = db.prepare("UPDATE tarefas SET concluida = ? WHERE id = ?;").run(concluida, id);
+  return atualizar;
+});
+
 
 app.whenReady().then(() => {
   const janela = new BrowserWindow({
