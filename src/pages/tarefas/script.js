@@ -4,7 +4,7 @@ let tarefas = [];
 let filtroAtual = "todas";
 let tarefaEditando = null;
 //ESTADOS
-window.inicializarTarefas = () => {
+window.inicializarTarefas = async () => {
 const btnNovaTarefa = document.getElementById("btnNovaTarefa");
 const areaTarefa = document.getElementById("areaTarefa");
 const textoTarefa = document.querySelector("#textoTarefa");
@@ -149,6 +149,13 @@ const filtrarTarefas = (tipo) => {
     }
   });
 };
+tarefas = await window.nexus.listarTarefas();
+
+tarefas = tarefas.map((tarefa) => ({
+  ...tarefa,
+  concluida: Boolean(tarefa.concluida),
+}));
+
 renderizarTarefas();
 };
 //FUNÇÕES//

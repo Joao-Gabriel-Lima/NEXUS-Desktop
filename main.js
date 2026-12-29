@@ -18,6 +18,12 @@ ipcMain.handle("cadastrar-tarefa", (event, tarefa) => {
   };
 });
 
+ipcMain.handle("listar-tarefas", () => {
+  const tarefas = db.prepare("SELECT * FROM tarefas").all();
+
+  return tarefas;
+});
+
 app.whenReady().then(() => {
   const janela = new BrowserWindow({
     width: 1000,
