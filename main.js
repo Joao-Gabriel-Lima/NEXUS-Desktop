@@ -170,6 +170,25 @@ ipcMain.handle("obter-estatisticas-tarefas", () => {
   return estatisticas;
 });
 
+ipcMain.handle("obter-total-anotacoes", () => {
+  const resultado = db.prepare(
+    "SELECT COUNT(*) AS total FROM anotacoes"
+  ).get();
+
+  return resultado;
+});
+
+ipcMain.handle("listar-proximos-compromissos", () => {
+  const compromissos = db.prepare(`
+    SELECT * FROM compromissos
+    WHERE data >= date('now', 'localtime')
+    ORDER BY data ASC, horario ASC
+    LIMIT 5
+  `).all();
+
+  return compromissos;
+});
+
 app.whenReady().then(() => {
   const janela = new BrowserWindow({
     width: 1000,

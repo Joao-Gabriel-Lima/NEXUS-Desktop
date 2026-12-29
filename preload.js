@@ -14,4 +14,6 @@ contextBridge.exposeInMainWorld("nexus", {
     editarCompromisso: (id, titulo, horario, data) =>ipcRenderer.invoke("editar-compromisso", id, titulo, horario, data),
     removerCompromisso: (id) =>ipcRenderer.invoke("remover-compromisso", id),
     obterEstatisticasTarefas: () =>ipcRenderer.invoke("obter-estatisticas-tarefas"),
+    obterTotalAnotacoes: () =>ipcRenderer.invoke("obter-total-anotacoes"),
+    listarProximosCompromissos: () =>ipcRenderer.invoke("listar-proximos-compromissos"),
 });
