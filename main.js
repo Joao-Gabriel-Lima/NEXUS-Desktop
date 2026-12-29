@@ -101,6 +101,63 @@ ipcMain.handle("remover-anotacao", (event, id) => {
   return remover.run(id);
 });
 
+ipcMain.handle("cadastrar-compromisso", (event, titulo, horario, data) => {
+  if (
+    typeof titulo !== "string" || titulo.trim() === "" ||
+    typeof horario !== "string" || horario.trim() === "" ||
+    typeof data !== "string" || data.trim() === ""
+  ) {
+    throw new Error("Dados do compromisso inválidos.");
+  }
+
+  titulo = titulo.trim();
+
+  const inserirCompromisso = db.prepare(
+    "INSERT INTO compromissos (titulo, horario, data) VALUES (?, ?, ?)"
+  );
+
+  const resultado = inserirCompromisso.run(titulo, horario, data);
+
+  return {
+    id: resultado.lastInsertRowid,
+    titulo,
+    horario,
+    data
+  };
+});
+
+ipcMain.handle("listar-compromissos", () => {
+  const compromissos = db.prepare(
+    "SELECT * FROM compromissos"
+  ).all();
+
+  return compromissos;
+});
+
+ipcMain.handle("editar-compromisso", (event, id, titulo, horario, data) => {
+  if (
+    typeof titulo !== "string" || titulo.trim() === "" ||
+    typeof horario !== "string" || horario.trim() === "" ||
+    typeof data !== "string" || data.trim() === ""
+  ) {
+    throw new Error("Dados do compromisso inválidos.");
+  }
+
+  const atualizar = db.prepare(
+    "UPDATE compromissos SET titulo = ?, horario = ?, data = ? WHERE id = ?"
+  );
+
+  return atualizar.run(titulo.trim(), horario.trim(), data, id);
+});
+
+ipcMain.handle("remover-compromisso", (event, id) => {
+  const remover = db.prepare(
+    "DELETE FROM compromissos WHERE id = ?"
+  );
+
+  return remover.run(id);
+});
+
 app.whenReady().then(() => {
   const janela = new BrowserWindow({
     width: 1000,

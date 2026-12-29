@@ -5,7 +5,7 @@ let diaSelecionado = null;
 let compromissos = [];
 let compromissoEditando = null;
 //ESTADOS
-window.inicializarCalendario = () => {
+window.inicializarCalendario = async () => {
   const mesAtual = document.getElementById("mesAtual");
   const diasCalendario = document.getElementById("diasCalendario");
   const btnMesAnterior = document.getElementById("mesAnterior");
@@ -43,7 +43,7 @@ window.inicializarCalendario = () => {
     alterarMes(1);
   });
 
-  formCompromisso.addEventListener("submit", (event) => {
+  formCompromisso.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     if (diaSelecionado === null) {
@@ -65,6 +65,13 @@ window.inicializarCalendario = () => {
       });
 
       if (compromisso) {
+        await window.nexus.editarCompromisso(
+          compromisso.id,
+          titulo,
+          horario,
+          compromisso.data,
+        );
+
         compromisso.titulo = titulo;
         compromisso.horario = horario;
       }
@@ -76,12 +83,11 @@ window.inicializarCalendario = () => {
       const dia = String(diaSelecionado).padStart(2, "0");
 
       const data = `${ano}-${mes}-${dia}`;
-      const novoCompromisso = {
-        id: Date.now(),
-        titulo: titulo,
-        horario: horario,
-        data: data,
-      };
+      const novoCompromisso = await window.nexus.cadastrarCompromisso(
+        titulo,
+        horario,
+        data,
+      );
 
       compromissos.push(novoCompromisso);
     }
@@ -209,12 +215,13 @@ window.inicializarCalendario = () => {
       btnRemover.type = "button";
       btnRemover.textContent = "Remover";
 
-      btnRemover.addEventListener("click", () => {
+      btnRemover.addEventListener("click", async () => {
         if (compromissoEditando === compromisso.id) {
           compromissoEditando = null;
           formCompromisso.reset();
           btnCancelarEdicao.hidden = true;
         }
+        await window.nexus.removerCompromisso(compromisso.id);
         compromissos = compromissos.filter((item) => {
           return item.id !== compromisso.id;
         });
@@ -240,5 +247,7 @@ window.inicializarCalendario = () => {
       listaCompromissos.appendChild(elemento);
     });
   };
+  compromissos = await window.nexus.listarCompromissos();
+  renderizarCompromissos();
   //FUNÇÕES//
 };
