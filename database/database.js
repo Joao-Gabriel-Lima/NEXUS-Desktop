@@ -1,0 +1,16 @@
+const Database = require("better-sqlite3");
+const path = require("node:path");
+const { app } = require("electron");
+
+const db = new Database(
+    path.join(app.getPath("userData"), "nexus.db")
+);
+db.exec(`
+    CREATE TABLE IF NOT EXISTS tarefas (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        texto TEXT NOT NULL,
+        concluida INTEGER NOT NULL DEFAULT 0
+    );
+`);
+
+module.exports = db;
