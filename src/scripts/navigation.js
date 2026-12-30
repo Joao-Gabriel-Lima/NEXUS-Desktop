@@ -28,6 +28,9 @@ const navegarPara = async (pagina) => {
   }
   if (pagina === "dashboard") {
   window.inicializarDashboard();
-}
+  }
+  if (pagina === "habitos") {
+  window.inicializarHabitos();
+  }
 };
 //FUNÇÕES//

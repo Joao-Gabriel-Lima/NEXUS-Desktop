@@ -1,0 +1,48 @@
+<section id="paginaHabitos">
+  <h1>Meus hábitos</h1>
+
+  <!-- CADASTRO -->
+  <button id="btnNovoHabito">Novo hábito</button>
+
+  <div id="areaHabito" style="display: none">
+    <h3>Novo hábito</h3>
+
+    <input type="text" id="tituloHabito" placeholder="Nome do hábito" />
+
+    <textarea id="descricaoHabito" placeholder="Descreva seu hábito"></textarea>
+
+    <label for="frequenciaHabito">Frequência:</label>
+
+    <select id="frequenciaHabito">
+      <option value="diaria">Todos os dias</option>
+      <option value="personalizada">Dias específicos</option>
+    </select>
+
+    <div id="areaDiasSemana" style="display: none">
+      <p>Selecione os dias:</p>
+
+      <label> <input type="checkbox" value="0" /> Domingo </label>
+
+      <label> <input type="checkbox" value="1" /> Segunda </label>
+
+      <label> <input type="checkbox" value="2" /> Terça </label>
+
+      <label> <input type="checkbox" value="3" /> Quarta </label>
+
+      <label> <input type="checkbox" value="4" /> Quinta </label>
+
+      <label> <input type="checkbox" value="5" /> Sexta </label>
+
+      <label> <input type="checkbox" value="6" /> Sábado </label>
+    </div>
+
+    <button id="addHabito">Adicionar hábito</button>
+  </div>
+
+  <!-- LISTAGEM -->
+  <h2>Meus hábitos cadastrados</h2>
+
+  <ul id="listaHabitos"></ul>
+
+  <p id="contadorHabitos">Hábitos: 0</p>
+</section>

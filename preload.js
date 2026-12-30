@@ -16,4 +16,11 @@ contextBridge.exposeInMainWorld("nexus", {
     obterEstatisticasTarefas: () =>ipcRenderer.invoke("obter-estatisticas-tarefas"),
     obterTotalAnotacoes: () =>ipcRenderer.invoke("obter-total-anotacoes"),
     listarProximosCompromissos: () =>ipcRenderer.invoke("listar-proximos-compromissos"),
+    cadastrarHabito: (titulo, descricao, frequencia, diasSemana) =>ipcRenderer.invoke("cadastrar-habito",titulo,descricao,frequencia,diasSemana),
+    listarHabitos: () =>ipcRenderer.invoke("listar-habitos"),
+    editarHabito: (id, titulo, descricao, frequencia, diasSemana) =>ipcRenderer.invoke("editar-habito",id,titulo,descricao,frequencia,diasSemana),
+    removerHabito: (id) =>ipcRenderer.invoke("remover-habito", id),
+    marcarHabitoConcluido: (id, data) =>ipcRenderer.invoke("marcar-habito-concluido", id, data),
+    desmarcarHabito: (id, data) =>ipcRenderer.invoke("desmarcar-habito", id, data),
+    listarHistoricoHabito: (id) =>ipcRenderer.invoke("listar-historico-habito", id),
 });
