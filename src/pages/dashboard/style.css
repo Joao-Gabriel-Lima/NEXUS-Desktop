@@ -1,0 +1,132 @@
+/* =========================================================
+   DASHBOARD — ROXO / VIOLETA
+   ========================================================= */
+#paginaDashboard {
+  --accent: #a855f7;
+  --accent-rgb: 168, 85, 247;
+  --accent-strong: #7c3aed;
+  --accent-contrast: #ffffff;
+}
+
+#paginaDashboard > header {
+  margin-bottom: 28px;
+}
+
+#paginaDashboard .dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+#paginaDashboard .card {
+  position: relative;
+  overflow: hidden;
+  padding: 26px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(var(--accent-rgb), 0.14), transparent 52%),
+    var(--bg-surface);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(14px);
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+#paginaDashboard .card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(var(--accent-rgb), 0.5);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.45),
+    0 0 32px rgba(var(--accent-rgb), 0.16);
+}
+
+#paginaDashboard .card h2 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 0 18px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #f3e8ff;
+}
+
+#paginaDashboard .card h2::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 4px;
+  height: 19px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #d8b4fe, #9333ea);
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.85);
+}
+
+#paginaDashboard .card p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  padding: 13px 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+#paginaDashboard .card p:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+#paginaDashboard :is(#totalTarefas, #tarefasPendentes, #tarefasConcluidas, #totalAnotacoes) {
+  font-family: var(--font-mono);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1;
+  color: #d8b4fe;
+  text-shadow: 0 0 20px rgba(var(--accent-rgb), 0.5);
+}
+
+#paginaDashboard #tarefasPendentes {
+  color: #c4b5fd;
+}
+
+#paginaDashboard #tarefasConcluidas {
+  color: #a855f7;
+}
+
+#paginaDashboard #listaProximosCompromissos {
+  margin: 0;
+}
+
+#paginaDashboard #listaProximosCompromissos li {
+  position: relative;
+  margin: 0 0 10px;
+  padding: 11px 13px 11px 30px;
+  color: var(--text-primary);
+  font-size: 13.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  background: rgba(var(--accent-rgb), 0.07);
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
+  border-radius: var(--radius-sm);
+}
+
+#paginaDashboard #listaProximosCompromissos li:last-child {
+  margin-bottom: 0;
+}
+
+#paginaDashboard #listaProximosCompromissos li::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 17px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c084fc;
+  box-shadow: 0 0 10px #a855f7;
+}

@@ -1,0 +1,239 @@
+/* =========================================================
+   HÁBITOS — CIANO / TURQUESA
+   ========================================================= */
+#paginaHabitos {
+  --accent: #22d3ee;
+  --accent-rgb: 34, 211, 238;
+  --accent-strong: #0891b2;
+  --accent-contrast: #03242b;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Organização visual via order (painéis com display:none do JS não ocupam espaço) */
+#paginaHabitos > h1 {
+  order: 1;
+  margin-bottom: 20px;
+}
+
+#paginaHabitos > #btnNovoHabito {
+  order: 2;
+  align-self: flex-start;
+  margin-bottom: 20px;
+}
+
+#paginaHabitos > #areaHabito {
+  order: 3;
+  width: 100%;
+}
+
+#paginaHabitos > #areaEdicaoHabito {
+  order: 4;
+  width: 100%;
+}
+
+#paginaHabitos > #areaHistoricoHabito {
+  order: 5;
+  width: 100%;
+}
+
+#paginaHabitos > h2 {
+  order: 6;
+  margin: 6px 0 14px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #cffafe;
+}
+
+#paginaHabitos > #contadorHabitos {
+  order: 7;
+  align-self: flex-start;
+  margin: 0 0 20px;
+}
+
+#paginaHabitos > #listaHabitos {
+  order: 8;
+  width: 100%;
+  margin: 0;
+}
+
+/* Formulários de cadastro e edição (blocos controlados por style.display do JS) */
+#paginaHabitos #areaHabito > :is(input, textarea, select),
+#paginaHabitos #areaEdicaoHabito > :is(input, textarea, select) {
+  display: block;
+}
+
+#paginaHabitos #frequenciaHabito,
+#paginaHabitos #frequenciaEdicaoHabito {
+  cursor: pointer;
+}
+
+#paginaHabitos #areaDiasSemana,
+#paginaHabitos #diasEdicaoHabito {
+  margin-bottom: 16px;
+  padding: 14px;
+  background: rgba(34, 211, 238, 0.04);
+  border: 1px solid rgba(34, 211, 238, 0.14);
+  border-radius: var(--radius-md);
+}
+
+/* Painel de histórico */
+#paginaHabitos #areaHistoricoHabito h3 {
+  color: #a5f3fc;
+  font-size: 17px;
+}
+
+#paginaHabitos #areaHistoricoHabito p {
+  margin: 0 0 18px;
+  color: var(--text-secondary);
+}
+
+#paginaHabitos #areaHistoricoHabito ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  gap: 8px;
+  margin: 0 0 20px;
+}
+
+#paginaHabitos #areaHistoricoHabito ul li {
+  margin: 0;
+  padding: 9px 10px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  text-align: center;
+  color: #cffafe;
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  border-radius: var(--radius-sm);
+}
+
+/* Cards de hábitos */
+#paginaHabitos #listaHabitos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 20px;
+}
+
+#paginaHabitos #listaHabitos li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 22px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(var(--accent-rgb), 0.09), transparent 48%),
+    var(--bg-surface);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+#paginaHabitos #listaHabitos li:hover {
+  transform: translateY(-2px);
+  border-color: rgba(var(--accent-rgb), 0.48);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.42),
+    0 0 28px rgba(var(--accent-rgb), 0.12);
+}
+
+/* Ordem real dos filhos no script: h3, p (descrição), p (frequência), p (sequência), 4 botões */
+#paginaHabitos #listaHabitos li h3 {
+  flex: 0 0 100%;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ecfeff;
+  overflow-wrap: anywhere;
+}
+
+#paginaHabitos #listaHabitos li p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+#paginaHabitos #listaHabitos li p:nth-of-type(1) {
+  flex: 0 0 100%;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+#paginaHabitos #listaHabitos li p:nth-of-type(2) {
+  flex: 0 0 100%;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+/* Sequência como leitura de telemetria neon */
+#paginaHabitos #listaHabitos li p:nth-of-type(3) {
+  flex: 0 0 100%;
+  margin-top: 2px;
+  margin-bottom: 6px;
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: #67e8f9;
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.14), rgba(34, 211, 238, 0.03));
+  border: 1px solid rgba(34, 211, 238, 0.18);
+  border-left: 3px solid #22d3ee;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 18px rgba(34, 211, 238, 0.05);
+}
+
+/* Hierarquia dos 4 botões: Concluir | Editar | Remover | Ver histórico */
+#paginaHabitos #listaHabitos li button {
+  padding: 9px 13px;
+  font-size: 12.5px;
+}
+
+#paginaHabitos #listaHabitos li button:nth-of-type(1) {
+  color: var(--accent-contrast);
+  font-weight: 700;
+  background: linear-gradient(135deg, #22d3ee, #0891b2);
+  border-color: rgba(34, 211, 238, 0.8);
+  box-shadow: 0 6px 20px rgba(34, 211, 238, 0.22);
+}
+
+#paginaHabitos #listaHabitos li button:nth-of-type(1):hover {
+  background: linear-gradient(135deg, #67e8f9, #06b6d4);
+  border-color: #a5f3fc;
+  box-shadow: 0 8px 26px rgba(34, 211, 238, 0.38);
+}
+
+#paginaHabitos #listaHabitos li button:nth-of-type(3) {
+  color: #fda4af;
+  background: rgba(var(--danger-rgb), 0.06);
+  border-color: rgba(var(--danger-rgb), 0.24);
+}
+
+#paginaHabitos #listaHabitos li button:nth-of-type(3):hover {
+  color: #ffe4e6;
+  background: rgba(var(--danger-rgb), 0.18);
+  border-color: rgba(var(--danger-rgb), 0.58);
+  box-shadow: 0 0 16px rgba(var(--danger-rgb), 0.2);
+}
+
+@media (max-width: 560px) {
+  #paginaHabitos #listaHabitos li {
+    padding: 18px;
+  }
+
+  #paginaHabitos #listaHabitos li button {
+    flex: 1 1 calc(50% - 10px);
+  }
+
+  #paginaHabitos #areaDiasSemana label,
+  #paginaHabitos #diasEdicaoHabito label {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+}

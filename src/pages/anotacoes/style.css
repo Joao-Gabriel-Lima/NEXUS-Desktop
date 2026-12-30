@@ -1,0 +1,148 @@
+/* =========================================================
+   ANOTAÇÕES — LARANJA
+   ========================================================= */
+#paginaAnotacoes {
+  --accent: #ff9f1c;
+  --accent-rgb: 255, 159, 28;
+  --accent-strong: #f97316;
+  --accent-contrast: #1d0f00;
+}
+
+#paginaAnotacoes > header {
+  margin-bottom: 26px;
+}
+
+#paginaAnotacoes #areaNovaAnotacao {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(var(--accent-rgb), 0.11), transparent 50%),
+    var(--bg-surface);
+  border-color: rgba(var(--accent-rgb), 0.24);
+}
+
+#paginaAnotacoes #areaNovaAnotacao h2 {
+  margin: 0 0 20px;
+  padding-left: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff1dc;
+  border-left: 3px solid rgb(var(--accent-rgb));
+}
+
+#paginaAnotacoes #formAnotacao {
+  display: flex;
+  flex-direction: column;
+}
+
+#paginaAnotacoes #formAnotacao label {
+  margin: 0 0 8px;
+  color: #d6c7b4;
+}
+
+#paginaAnotacoes #formAnotacao label:not(:first-child) {
+  margin-top: 16px;
+}
+
+#paginaAnotacoes #textoAnotacao {
+  min-height: 140px;
+}
+
+#paginaAnotacoes #salvarAnotacao {
+  align-self: flex-start;
+  margin-top: 20px;
+}
+
+/* Grade de anotações */
+#paginaAnotacoes #listaAnotacoes {
+  margin-top: 30px;
+}
+
+#paginaAnotacoes #listaAnotacoes > h2 {
+  margin: 0 0 18px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffedd5;
+}
+
+#paginaAnotacoes #anotacoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  gap: 18px;
+  margin: 0;
+}
+
+#paginaAnotacoes #anotacoes li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    "titulo editar remover"
+    "texto texto texto";
+  align-items: start;
+  column-gap: 8px;
+  row-gap: 12px;
+  margin: 0;
+  padding: 20px;
+  background: var(--bg-surface);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  border-top: 2px solid rgba(var(--accent-rgb), 0.6);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+#paginaAnotacoes #anotacoes li:hover {
+  transform: translateY(-2px);
+  border-color: rgba(var(--accent-rgb), 0.48);
+  border-top-color: rgb(var(--accent-rgb));
+  box-shadow:
+    0 20px 42px rgba(0, 0, 0, 0.42),
+    0 0 28px rgba(var(--accent-rgb), 0.12);
+}
+
+/* Ordem real dos filhos no script: 1º btnEditar, 2º btnRemover, 3º h3, 4º p */
+#paginaAnotacoes #anotacoes li > button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 15px;
+}
+
+#paginaAnotacoes #anotacoes li > button:nth-child(1) {
+  grid-area: editar;
+}
+
+#paginaAnotacoes #anotacoes li > button:nth-child(2) {
+  grid-area: remover;
+  color: #fda4af;
+  background: rgba(var(--danger-rgb), 0.06);
+  border-color: rgba(var(--danger-rgb), 0.24);
+}
+
+#paginaAnotacoes #anotacoes li > button:nth-child(2):hover {
+  color: #ffe4e6;
+  background: rgba(var(--danger-rgb), 0.18);
+  border-color: rgba(var(--danger-rgb), 0.58);
+  box-shadow: 0 0 16px rgba(var(--danger-rgb), 0.2);
+}
+
+#paginaAnotacoes #anotacoes li h3 {
+  grid-area: titulo;
+  align-self: center;
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #fff5e8;
+  overflow-wrap: anywhere;
+}
+
+#paginaAnotacoes #anotacoes li p {
+  grid-area: texto;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
